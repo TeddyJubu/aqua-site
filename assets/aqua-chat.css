@@ -1,0 +1,264 @@
+/* Brand mark: the two-wave logo (assets/aqua-mark.svg) as a mask, so it takes the surrounding text colour.
+   Set its width; the height follows the mark's 1172:498 shape. */
+.aqua-mark {
+  display: inline-block; flex: none; width: 1em; aspect-ratio: 1172 / 498; background: currentColor;
+  -webkit-mask: url("aqua-mark.svg") center / contain no-repeat; mask: url("aqua-mark.svg") center / contain no-repeat;
+}
+
+/* Aqua AI chat box: smoked deep-sea glass, centered over the hero */
+.aqua-chat {
+  position: absolute;
+  top: 50vh;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  box-sizing: border-box;
+  width: min(640px, calc(100% - 32px));
+  padding: 20px 18px 16px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  font-family: "Inter", "Inter Placeholder", system-ui, sans-serif;
+  color: #fff;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E"),
+    linear-gradient(160deg, rgba(14, 44, 86, 0.55), rgba(8, 26, 56, 0.42));
+  -webkit-backdrop-filter: blur(36px) saturate(160%);
+  backdrop-filter: blur(36px) saturate(160%);
+  border-radius: 28px;
+  box-shadow: 0 32px 80px -24px rgba(6, 20, 50, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: box-shadow 0.3s;
+}
+/* Light-catching gradient hairline edge */
+.aqua-chat::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(150deg, rgba(160, 220, 255, 0.7), rgba(255, 255, 255, 0.08) 40%, rgba(255, 255, 255, 0.02) 60%, rgba(120, 200, 255, 0.35));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.aqua-chat:focus-within {
+  box-shadow: 0 32px 80px -24px rgba(6, 20, 50, 0.65), 0 0 0 4px rgba(111, 195, 255, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.aqua-chat__head { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.aqua-chat__badge {
+  display: grid; place-items: center; width: 24px; height: 24px; font-size: 16px; border-radius: 50%;
+  color: #fff; background: linear-gradient(160deg, #6fc3ff, #0f78af);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.aqua-chat__title { font-weight: 700; }
+.aqua-chat__input {
+  width: 100%; resize: none; border: 0; outline: 0; background: transparent; padding: 0;
+  font: 400 19px/1.45 "Inter", "Inter Placeholder", system-ui, sans-serif; letter-spacing: -0.01em; color: inherit;
+}
+.aqua-chat__input::placeholder { color: rgba(255, 255, 255, 0.5); }
+.aqua-chat__foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.aqua-chat__chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.aqua-chat__chip {
+  border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 999px; padding: 6px 12px; cursor: pointer;
+  font: 500 12px/1 "Inter", "Inter Placeholder", system-ui, sans-serif; color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.06); transition: background 0.2s, color 0.2s;
+}
+.aqua-chat__chip:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.aqua-chat__actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.aqua-chat__hint { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 500; letter-spacing: 0.01em; white-space: nowrap; color: rgba(255, 255, 255, 0.62); }
+/* return key as a small keycap: lit top face and a hairline rim, flat (no drop shadow) */
+.aqua-chat__hint kbd {
+  display: inline-grid; place-items: center; width: 30px; height: 22px; box-sizing: border-box;
+  border-radius: 7px; color: #fff; font: inherit;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.26), rgba(255, 255, 255, 0.12));
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+.aqua-chat__hint kbd svg { width: 14px; height: 14px; }
+.aqua-chat__send {
+  flex: none; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%;
+  cursor: pointer; color: #fff; background: linear-gradient(180deg, #15699f, #0a3f73);
+  box-shadow: 0 8px 24px -8px rgba(4, 30, 70, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.2s, background 0.2s;
+}
+.aqua-chat__send:hover { background: linear-gradient(180deg, #1a78b6, #0d4c88); transform: translateY(-1px); }
+.aqua-chat__chip:focus-visible, .aqua-chat__send:focus-visible { outline: 2px solid #6fc3ff; outline-offset: 2px; }
+@media (max-width: 520px) {
+  .aqua-chat { padding: 16px 14px 12px 18px; border-radius: 22px; }
+  .aqua-chat__chip:nth-child(n + 2), .aqua-chat__hint { display: none; }
+}
+
+/* Ask Aqua: the hero box grows into the conversation once a question is sent.
+   Replies sit directly on the smoked glass; OpenUI components are restyled via their CSS variables. */
+.aqua-chat.is-active {
+  width: min(760px, calc(100% - 32px));
+  display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; row-gap: 14px;
+}
+.aqua-chat.is-active > :is(.aqua-chat__head, .aqua-chat__log) { grid-column: 1 / -1; }
+/* Header tools: history + new chat icon buttons, and the previous-chats list */
+.aqua-chat__tools { position: relative; margin-left: auto; display: flex; gap: 6px; }
+.aqua-chat__icon {
+  display: grid; place-items: center; width: 30px; height: 30px; padding: 0; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 50%;
+  color: rgba(255, 255, 255, 0.85); background: rgba(255, 255, 255, 0.06); transition: background 0.2s, color 0.2s;
+}
+.aqua-chat__icon:hover, .aqua-chat__icon[aria-expanded="true"] { background: rgba(255, 255, 255, 0.14); color: #fff; }
+.aqua-chat__icon:focus-visible, .aqua-chat__history button:focus-visible { outline: 2px solid #6fc3ff; outline-offset: 2px; }
+.aqua-chat__icon[hidden], .aqua-chat__history[hidden] { display: none; }
+.aqua-chat__history {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 2; width: 260px; max-height: 300px; overflow-y: auto;
+  display: flex; flex-direction: column; gap: 2px; padding: 6px; border-radius: 16px;
+  background: rgba(10, 30, 62, 0.97); border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 50px -16px rgba(4, 16, 40, 0.8);
+}
+.aqua-chat__history button {
+  border: 0; border-radius: 10px; padding: 9px 10px; cursor: pointer; text-align: left;
+  font: 400 13px/1.3 "Inter", system-ui, sans-serif; color: rgba(255, 255, 255, 0.85); background: transparent;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.aqua-chat__history button:hover, .aqua-chat__history button[aria-current="true"] { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.aqua-chat__log { display: none; }
+.aqua-chat.is-active .aqua-chat__log {
+  display: flex; flex-direction: column; gap: 16px;
+  max-height: min(56vh, 560px); overflow-y: auto; overscroll-behavior: contain;
+  margin-right: -8px; padding: 0 8px 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+.aqua-chat.is-active .aqua-chat__chips { display: none; }
+.aqua-chat.is-active .aqua-chat__input { height: 24px; font-size: 15px; }
+.aqua-chat__msg { max-width: 100%; font-size: 14px; line-height: 1.45; }
+.aqua-chat__msg--user {
+  align-self: flex-end; max-width: 80%; padding: 9px 14px; border-radius: 18px 18px 4px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.1); white-space: pre-wrap;
+}
+.aqua-chat__msg--bot {
+  padding: 2px 0 0; color: #fff;
+  --openui-text-heading-sm: 600 17px/1.3 "Inter", sans-serif;
+  --openui-text-body-default: 400 15px/1.55 "Inter", sans-serif;
+  --openui-text-body-sm: 400 13px/1.5 "Inter", sans-serif;
+  --openui-text-label-sm: 400 13px/1.3 "Inter", sans-serif;
+  --openui-text-neutral-primary: #fff;
+  --openui-text-neutral-secondary: rgba(255, 255, 255, 0.64);
+  --openui-text-neutral-tertiary: rgba(255, 255, 255, 0.45);
+  --openui-border-default: rgba(255, 255, 255, 0.12);
+  --openui-sunk-light: rgba(255, 255, 255, 0.06);
+  --openui-sunk: rgba(255, 255, 255, 0.1);
+  --openui-text-accent-primary: #fff;
+}
+.aqua-chat__msg--bot .openui-composite-card { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1); }
+.aqua-chat__msg--bot .openui-image-text__image-container { width: 48px !important; height: 48px !important; border-radius: 12px; background: #fff; }
+.aqua-chat__msg--bot .openui-button-base-primary {
+  /* Ink pill: deep navy glass, sized to its label */
+  width: auto; align-self: flex-start; justify-content: center;
+  padding: 8px 18px; border-radius: 999px; font-weight: 500; letter-spacing: 0; color: #fff;
+  background: rgba(6, 26, 60, 0.42); border: 1px solid rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(12px) saturate(140%); backdrop-filter: blur(12px) saturate(140%);
+  box-shadow: 0 6px 16px -10px rgba(2, 12, 32, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+.aqua-chat__msg--bot .openui-button-base-primary:not(:disabled):hover {
+  /* Hover picks up the send button's gradient */
+  background: linear-gradient(180deg, #15699f, #0a3f73); border-color: rgba(255, 255, 255, 0.2); opacity: 1;
+  box-shadow: 0 8px 20px -10px rgba(4, 30, 70, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.aqua-chat__msg--bot .openui-button-base-secondary {
+  border: 1px solid rgba(255, 255, 255, 0.3); color: #fff; background: rgba(255, 255, 255, 0.06); box-shadow: none;
+}
+.aqua-chat__msg--bot .openui-button-base-secondary:hover { background: rgba(255, 255, 255, 0.16); }
+/* Photo cards: dark glass text panel instead of a white slab */
+.aqua-chat__msg--bot .openui-visual-first-card { min-height: 220px; }
+.aqua-chat__msg--bot .openui-visual-first-card__bottom {
+  background: rgba(8, 26, 56, 0.5); border-color: rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+.aqua-chat__msg--bot.is-loading { align-self: flex-start; padding: 12px 14px; border-radius: 16px; background: rgba(255, 255, 255, 0.1); }
+.aqua-chat__msg--bot.is-loading::after {
+  content: ""; display: block; width: 36px; height: 10px;
+  background: radial-gradient(circle closest-side, #8fdcff 90%, transparent) 0 / 12px 10px space;
+  animation: aqua-dots 0.8s infinite alternate;
+}
+@keyframes aqua-dots { to { opacity: 0.3; } }
+@media (prefers-reduced-motion: reduce) { .aqua-chat__msg--bot.is-loading::after { animation: none; } }
+.aqua-chat__msg--error.aqua-chat__msg--bot { align-self: flex-start; padding: 10px 14px; border-radius: 14px; color: #fff; background: rgba(220, 70, 70, 0.35); }
+
+/* ---- Floating Ask Aqua (assets/aqua-chat.js sets html[data-aqua-chat] = hero | docked | open) ---- */
+.aqua-fab {
+  position: fixed; right: 24px; bottom: 24px; z-index: 1001;
+  display: grid; place-items: center; width: 60px; height: 60px; padding: 0; border: 0; border-radius: 30px; cursor: pointer;
+  color: #fff; background: linear-gradient(160deg, #1f86c8, #0a3f73);
+  box-shadow: 0 18px 40px -14px rgba(6, 26, 60, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  /* hidden in the hero. No scale: the morph ghost lands on this exact shape and the button takes over in place */
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.12s, box-shadow 0.2s;
+}
+.aqua-fab > * { grid-area: 1 / 1; transition: opacity 0.2s, transform 0.3s cubic-bezier(.2, .9, .25, 1); }
+.aqua-fab__drop { width: 30px; }
+.aqua-fab__close { opacity: 0; transform: rotate(-90deg) scale(0.6); }
+:is([data-aqua-chat="docked"], [data-aqua-chat="open"]) .aqua-fab {
+  opacity: 1; pointer-events: auto;
+  transition: opacity 0.12s, box-shadow 0.2s;
+}
+/* while the ghost is still travelling to the button, the button waits (it takes over the frame the ghost lands) */
+html.is-docking .aqua-fab { opacity: 0; transition: none; }
+[data-aqua-chat] .aqua-fab:hover { box-shadow: 0 22px 46px -14px rgba(6, 26, 60, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.3); }
+.aqua-fab:focus-visible { outline: 2px solid #6fc3ff; outline-offset: 3px; }
+/* open: the drop turns into a close X */
+[data-aqua-chat="open"] .aqua-fab__drop { opacity: 0; transform: rotate(90deg) scale(0.6); }
+[data-aqua-chat="open"] .aqua-fab__close { opacity: 1; transform: none; }
+
+/* docked: the box itself is put away (its conversation stays in the DOM) */
+[data-aqua-chat="docked"] .aqua-chat { visibility: hidden; pointer-events: none; }
+[data-aqua-chat="docked"] .aqua-chat > * { opacity: 0; } /* so opening never flashes text in the small shell */
+/* open: the same box, as a panel above the button */
+[data-aqua-chat="open"] .aqua-chat,
+[data-aqua-chat="docked"] .aqua-chat {
+  position: fixed; top: auto; left: auto; right: 24px; bottom: 100px; transform: none; z-index: 1000;
+  width: min(420px, calc(100vw - 32px)); max-height: calc(100vh - 124px);
+  padding: 18px 16px 14px 20px; border-radius: 24px;
+  /* off the blue hero the 50% tint turns muddy grey (over sand especially): denser deep-sea glass */
+  background: linear-gradient(160deg, rgba(20, 60, 112, 0.9), rgba(8, 28, 62, 0.88));
+}
+:is([data-aqua-chat="open"], [data-aqua-chat="docked"]) .aqua-chat.is-active { width: min(440px, calc(100vw - 32px)); }
+:is([data-aqua-chat="open"], [data-aqua-chat="docked"]) .aqua-chat__input { font-size: 15px; }
+:is([data-aqua-chat="open"], [data-aqua-chat="docked"]) .aqua-chat.is-active .aqua-chat__log { max-height: min(calc(100vh - 280px), 540px); }
+
+/* Morph ghost (assets/aqua-chat.js fly()): an empty glass shape that travels between box and button.
+   No backdrop blur: re-blurring every frame of a resize stutters over the WebGL water; a denser tint stands in.
+   --tint 0 = deep-sea glass, 1 = the button's own blue (registered so it interpolates). */
+@property --tint { syntax: "<number>"; inherits: true; initial-value: 0; } /* inherits: ::after reads it */
+.aqua-ghost {
+  position: fixed; top: 0; left: 0; z-index: 1000; width: 0; height: 0; pointer-events: none;
+  contain: strict; overflow: hidden; will-change: transform, width, height; /* 0×0 (draws nothing) when idle */
+  background: linear-gradient(160deg, rgba(20, 62, 116, 0.95), rgba(8, 30, 66, 0.94));
+  box-shadow: 0 24px 60px -20px rgba(6, 20, 50, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.aqua-ghost::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(160deg, #1f86c8, #0a3f73); opacity: var(--tint);
+}
+html.is-morphing .aqua-chat { visibility: hidden; }
+/* contents arrive once the shell has landed, and leave instantly so nothing squeezes */
+.aqua-chat > * { transition: opacity 0.24s 0.04s ease-out; }
+html.is-morphing .aqua-chat > * { opacity: 0; transition: none; }
+
+@media (max-width: 520px) {
+  .aqua-fab { right: 16px; bottom: 16px; width: 56px; height: 56px; border-radius: 28px; }
+  :is([data-aqua-chat="open"], [data-aqua-chat="docked"]) .aqua-chat { right: 16px; bottom: 84px; max-height: calc(100vh - 100px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .aqua-fab, .aqua-fab > *, :is([data-aqua-chat="docked"], [data-aqua-chat="open"]) .aqua-fab, .aqua-chat > * { transition: opacity 0.15s; }
+}
+
+/* Instant matches (assets/aqua-chat.js): a scrollable row of product cards above the input while typing */
+.aqua-instant {
+  display: flex; gap: 8px; overflow-x: auto; overscroll-behavior: contain; scroll-snap-type: x proximity;
+  margin: 0 -8px 0 0; padding: 2px 8px 6px 0; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.3) transparent;
+}
+.aqua-instant[hidden] { display: none; }
+.aqua-chat.is-active > .aqua-instant { grid-column: 1 / -1; }
+.aqua-instant__card {
+  flex: none; width: 112px; display: flex; flex-direction: column; gap: 4px; padding: 6px; border-radius: 14px;
+  scroll-snap-align: start; text-decoration: none; color: #fff;
+  background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background 0.2s, transform 0.2s;
+}
+.aqua-instant__card:hover { background: rgba(255, 255, 255, 0.15); transform: translateY(-1px); }
+.aqua-instant__card:focus-visible { outline: 2px solid #6fc3ff; outline-offset: 2px; }
+.aqua-instant__card img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; background: #fff; }
+.aqua-instant__name { font: 600 12px/1.2 "Inter", system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aqua-instant__price { font: 400 12px/1 "Inter", system-ui, sans-serif; color: rgba(255, 255, 255, 0.7); }
+@media (prefers-reduced-motion: reduce) { .aqua-instant__card { transition: none; } }

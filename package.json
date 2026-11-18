@@ -1,0 +1,18 @@
+{
+  "name": "aqua-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.104",
+    "@huggingface/transformers": "^4.3.2",
+    "@orama/orama": "^3.1.18",
+    "ai": "^7.0.172",
+    "zod": "^4.6.7"
+  }
+}

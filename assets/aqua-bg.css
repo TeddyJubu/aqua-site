@@ -1,0 +1,199 @@
+/* Site background: Aqua Hero Frost image */
+html,
+html body {
+  background-color: #4c8fd8 !important;
+  background-image: url("aqua-bg.jpg") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+}
+
+/* Framer page root paints solid white over body — clear it */
+#main > div,
+.framer-ROctd,
+.framer-pnjKu {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Hero also carries the image so first paint is correct */
+[data-framer-name="Hero"] {
+  background-color: transparent !important;
+  background-image: url("aqua-bg.jpg") !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+/* Waterproof shell was solid white — clear so bg shows through */
+[data-framer-name="Waterproof Hero"],
+[data-framer-name="Waterproof Hero"] > div,
+[data-framer-name="Waterproof Hero"] .ssr-variant,
+[data-framer-name="Waterproof Hero"] .ssr-variant > div {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* Hero copy: white, centered, pinned to the bottom edge of the hero (over the water) */
+.framer-d9r988[data-framer-name="Scroll cue position"] {
+  top: auto !important;
+  bottom: 24px !important;
+}
+/* scroll cue icon sits just above the copy */
+.framer-1l3rcuz[data-framer-name="Scroll cue position"] {
+  top: auto !important;
+  bottom: 64px !important;
+}
+.framer-d9r988 .framer-k5fq1u {
+  width: min(640px, calc(100% - 32px)) !important;
+}
+[data-framer-name="Scroll cue"] p.framer-text {
+  color: #ffffff !important;
+  --framer-text-color: #ffffff !important;
+  --framer-text-alignment: center;
+  text-align: center !important;
+  text-shadow: 0 1px 2px rgba(16, 48, 110, 0.25);
+}
+[data-framer-name="Scroll cue"] p.framer-text span {
+  /* keep "keep sipping." accent */
+}
+
+
+
+/* New arrivals grid (assets/aqua-more.js) — cards match the gallery slider cards */
+.aqua-new { position: relative; z-index: 1; padding: 120px 46px 120px; max-width: 1040px; margin: 0 auto; }
+.aqua-new__head { text-align: center; margin-bottom: 48px; }
+.aqua-new__head .framer-text { margin: 0 0 12px; text-align: center; }
+.aqua-new__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 18px; }
+.aqua-new__card { display: flex; flex-direction: column; gap: 4px; text-decoration: none; color: #0b0b0c; font-family: Inter, sans-serif; }
+.aqua-new__card img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 14px; margin-bottom: 10px;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.35); transition: transform .3s cubic-bezier(.22,1,.36,1); }
+.aqua-new__card:hover img { transform: scale(1.03); }
+.aqua-new__name { font-size: 20px; font-weight: 600; }
+.aqua-new__type { font-size: 13px; font-weight: 500; letter-spacing: .02em; opacity: .7; }
+@media (max-width: 640px) { .aqua-new { padding: 80px 20px 24px; } .aqua-new__grid { grid-template-columns: repeat(2, 1fr); gap: 14px; } .aqua-new__name { font-size: 16px; } }
+@media (prefers-reduced-motion: reduce) { .aqua-new__card img { transition: none; } }
+
+/* Hover image swap for new-arrival cards that have a hoverImage */
+.aqua-new__media { position: relative; display: block; margin-bottom: 10px; }
+.aqua-new__card .aqua-new__media img { margin-bottom: 0; }
+.aqua-new__card .aqua-new__media .aqua-new__hover { position: absolute; top: 0; left: 0; height: 100%; opacity: 0; box-shadow: none; pointer-events: none; transition: opacity .3s ease, transform .3s cubic-bezier(.22,1,.36,1); }
+.aqua-new__card:hover .aqua-new__hover, .aqua-new__card:focus-visible .aqua-new__hover, .aqua-new__card:focus-within .aqua-new__hover { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .aqua-new__card .aqua-new__media .aqua-new__hover { transition: none; } }
+
+/* Home gallery slider (Framer-managed cards): square product photos + hover crossfade via pseudo-element */
+html .framer-1vvv5av .framer-coh1ap { height: auto; aspect-ratio: 1; }
+.framer-1vvv5av .framer-coh1ap::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: center / cover no-repeat; opacity: 0; transition: opacity .3s ease; pointer-events: none; }
+.framer-1vvv5av:hover .framer-coh1ap::after, .framer-1vvv5av:focus-visible .framer-coh1ap::after { opacity: 1; }
+.framer-1vvv5av[href$="/onyx.html"] .framer-coh1ap::after { background-image: url("../generated/aqua-onyx-hover.jpg"); }
+.framer-1vvv5av[href$="/verda.html"] .framer-coh1ap::after { background-image: url("../generated/aqua-verda-hover.jpg"); }
+.framer-1vvv5av[href$="/sole.html"] .framer-coh1ap::after { background-image: url("../generated/aqua-sole-hover.jpg"); }
+.framer-1vvv5av[href$="/tidel.html"] .framer-coh1ap::after { background-image: url("../generated/aqua-tidel-hover.jpg"); }
+.framer-1vvv5av[href$="/northa.html"] .framer-coh1ap::after { background-image: url("../generated/aqua-northa-hover.jpg"); }
+.framer-1vvv5av[href$="/luno.html"] .framer-coh1ap::after { background-image: url("../generated/aqua-luno-hover.jpg"); }
+.framer-1vvv5av[href$="/harbr.html"] .framer-coh1ap::after { background-image: url("../generated/aqua-harbr-hover.jpg"); }
+.framer-1vvv5av[href$="/goodsip.html"] .framer-coh1ap::after { background-image: url("../generated/aqua-goodsip-hover.jpg"); }
+.framer-1vvv5av[href$="/kairo.html"] .framer-coh1ap::after { background-image: url("../generated/aqua-kairo-hover.jpg"); }
+.framer-1vvv5av[href$="/pebl.html"] .framer-coh1ap::after { background-image: url("../generated/aqua-pebl-hover.jpg"); }
+@media (prefers-reduced-motion: reduce) { .framer-1vvv5av .framer-coh1ap::after { transition: none; } }
+.framer-1vvv5av[href$="/aura.html"] .framer-coh1ap::after { background-image: url("../generated/aqua-aura-hover.jpg"); }
+.framer-1vvv5av[href$="/brisk.html"] .framer-coh1ap::after { background-image: url("../generated/aqua-brisk-hover.jpg"); }
+.framer-1vvv5av[href$="/mossa.html"] .framer-coh1ap::after { background-image: url("../generated/aqua-mossa-hover.jpg"); }
+.framer-1vvv5av[href$="/citra.html"] .framer-coh1ap::after { background-image: url("../generated/aqua-citra-hover.jpg"); }
+.framer-1vvv5av[href$="/dune.html"] .framer-coh1ap::after { background-image: url("../generated/aqua-dune-hover.jpg"); }
+.framer-1vvv5av[href$="/ripple.html"] .framer-coh1ap::after { background-image: url("../generated/aqua-ripple-hover.jpg"); }
+.framer-1vvv5av[href$="/volta.html"] .framer-coh1ap::after { background-image: url("../generated/aqua-volta-hover.jpg"); }
+.framer-1vvv5av[href$="/quill.html"] .framer-coh1ap::after { background-image: url("../generated/aqua-quill-hover.jpg"); }
+.framer-1vvv5av[href$="/toto.html"] .framer-coh1ap::after { background-image: url("../generated/aqua-toto-hover.jpg"); }
+.framer-1vvv5av[href$="/orbit.html"] .framer-coh1ap::after { background-image: url("../generated/aqua-orbit-hover.jpg"); }
+/* 20 bottles: four columns on wide screens so the grid ends on a full row */
+@media (min-width: 900px) { .aqua-new { max-width: 1180px; } .aqua-new__grid { grid-template-columns: repeat(4, 1fr); } }
+
+/* Collection filter chips */
+.aqua-new__filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 14px; max-width: 900px; }
+/* Frosted glass pills: translucent white over a blurred backdrop, light hairline rim and a lit top edge */
+.aqua-chip { appearance: none; border: 1px solid rgba(255,255,255,.55); background: linear-gradient(180deg, rgba(255,255,255,.42), rgba(255,255,255,.2)); color: #0b0b0c; font: 500 13px/1 Inter, sans-serif; padding: 10px 14px; border-radius: 999px; cursor: pointer;
+  -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 4px 14px -8px rgba(60,40,10,.25);
+  transition: background .2s ease, color .2s ease, border-color .2s ease; }
+.aqua-chip:hover { background: linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.34)); border-color: rgba(255,255,255,.8); }
+/* selected: smoked dark glass, still see-through */
+.aqua-chip[aria-pressed="true"] { background: linear-gradient(180deg, rgba(20,20,22,.78), rgba(11,11,12,.86)); color: #fff; border-color: rgba(255,255,255,.18); box-shadow: inset 0 1px 0 rgba(255,255,255,.16), 0 6px 16px -8px rgba(0,0,0,.45); }
+.aqua-chip:focus-visible { outline: 2px solid #2d5fb3; outline-offset: 2px; }
+.aqua-chip__n { opacity: .55; font-weight: 400; margin-left: 2px; }
+.aqua-new__status { text-align: center; font: 400 12px/1.4 Inter, sans-serif; opacity: .6; margin: 0 0 28px; min-height: 1.4em; }
+.aqua-new__card[hidden] { display: none; }
+/* Load more: black pill under the grid, matching the active filter chip */
+.aqua-new__more { display: block; margin: 44px auto 0; appearance: none; cursor: pointer; padding: 14px 26px; border-radius: 999px;
+  border: 1px solid #0b0b0c; background: #0b0b0c; color: #fff; font: 500 14px/1 Inter, sans-serif; transition: background .2s ease, color .2s ease; }
+.aqua-new__more:hover { background: transparent; color: #0b0b0c; }
+.aqua-new__more:focus-visible { outline: 2px solid #2d5fb3; outline-offset: 3px; }
+.aqua-new__more[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .aqua-new__more { transition: none; } }
+.aqua-new__card:focus-visible { outline: 2px solid #2d5fb3; outline-offset: 4px; border-radius: 14px; }
+@media (max-width: 640px) { .aqua-chip { padding: 9px 12px; font-size: 12px; } }
+@media (prefers-reduced-motion: reduce) { .aqua-chip { transition: none; } }
+
+/* ---- Scroll-linked sand: the hero's blue water backdrop eases into beach sand as the bottle gallery arrives ----
+   --aqua-sand (0..1) is set by assets/aqua-more.js. The layer sits at z-index -1 inside the sticky hero, above its blue
+   backdrop and below the 3D water canvas and the aqua lettering, so the water effect is untouched. */
+:root { --aqua-sand: 0; }
+[data-framer-name="Hero"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--aqua-sand, 0);
+  background:
+    radial-gradient(120% 80% at 50% 0%, rgba(255, 244, 222, 0.38), rgba(255, 244, 222, 0) 60%),
+    linear-gradient(180deg, rgba(238, 214, 176, 0.52), rgba(224, 192, 150, 0.38)),
+    url("../generated/aqua-sand-tile.jpg") center top / 800px auto repeat,
+    #e3cfb0;
+}
+/* The collection and feature rows now sit on sand: darker eyebrow, warm section fills below them. */
+/* Text on sand must reach WCAG AA 4.5:1 against the textured sand (measured avg ~rgb(190,171,156)). */
+.aqua-new__head p.framer-text:first-child, .aqua-feat__text .aqua-feat__eyebrow,
+#technology p.framer-styles-preset-1fkrsf9 { --framer-text-color: #4e3820; color: #4e3820 !important; }
+#technology p.framer-styles-preset-k075xg, #feat-extra p.framer-styles-preset-k075xg { --framer-text-color: #333; color: #333 !important; }
+#technology p.framer-styles-preset-16i7p1o, #feat-extra p.framer-styles-preset-16i7p1o,
+[data-framer-name="Footer"] p.framer-styles-preset-16i7p1o { --framer-text-color: #3a3a3a; color: #3a3a3a !important; }
+.aqua-new__status { opacity: .75; }
+[data-framer-name="Technology"] { background: transparent !important; }
+/* the page now ends on the footer: sand eases into cream under the last feature row */
+[data-framer-name="Footer"] { background: linear-gradient(180deg, rgba(251, 247, 240, 0) 0, #fbf7f0 110px) !important; }
+
+/* Links under the feature copy (Framer rows and the extra rows share this) */
+.aqua-feat-links { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 18px; }
+.aqua-feat-links a {
+  font: 600 13px/1 Inter, sans-serif; letter-spacing: .01em; color: #0b0b0c; text-decoration: none;
+  padding: 10px 14px; border-radius: 999px; background: rgba(255, 255, 255, .6); border: 1px solid rgba(11, 11, 12, .14);
+  transition: background .2s, border-color .2s;
+}
+.aqua-feat-links a:hover { background: #fff; border-color: rgba(11, 11, 12, .4); }
+.aqua-feat-links a:focus-visible { outline: 2px solid #2d5fb3; outline-offset: 3px; }
+.framer-1ti3k85, .framer-1ierxbc, .framer-1be1mqp { cursor: pointer; }
+
+/* Extra feature rows (kids, carafes, gift sets), built by assets/aqua-more.js */
+.aqua-feat { position: relative; z-index: 1; max-width: 1200px; margin: 0 auto; padding: 40px 48px 120px; display: flex; flex-direction: column; gap: 120px; font-family: Inter, sans-serif; color: #0b0b0c; }
+.aqua-feat__row { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.aqua-feat__row--rev .aqua-feat__text { order: 2; }
+.aqua-feat__text { display: flex; flex-direction: column; gap: 0; max-width: 460px; }
+.aqua-feat__text .framer-text { margin: 0 0 14px; }
+.aqua-feat__text .aqua-feat__eyebrow { margin-bottom: 12px; }
+.aqua-feat__divider { height: 1px; background: rgba(11, 11, 12, .16); margin: 6px 0 14px; }
+.aqua-feat__tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.aqua-feat__tiles .aqua-new__card { gap: 2px; }
+.aqua-feat__tiles .aqua-new__name { font-size: 16px; }
+.aqua-feat__tiles .aqua-new__type { font-size: 12px; }
+@media (max-width: 1199px) { .aqua-feat { padding: 20px 32px 90px; gap: 90px; } .aqua-feat__row { gap: 40px; } }
+@media (max-width: 809px) {
+  .aqua-feat { padding: 0 20px 70px; gap: 64px; }
+  .aqua-feat__row { grid-template-columns: 1fr; gap: 24px; }
+  .aqua-feat__row--rev .aqua-feat__text { order: 0; }
+  .aqua-feat__text { max-width: none; }
+}
+
+/* Bottle clicked in the gallery: hide Framer's throwaway 404 route while the item page loads (set by aqua-more.js) */
+html.aqua-leaving #main { opacity: 0; }

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>aqua</title>
+<link rel="icon" type="image/svg+xml" href="../assets/aqua-favicon.svg">
+<link rel="apple-touch-icon" href="../assets/aqua-touch-icon.png">
+<!-- One page for every catalog product that has no Framer CMS page: /products/item.html?id=<id> reads ai/products.json. -->
+<style>
+@font-face{font-family:Inter;src:url("../assets/GrgcKwrN6d3Uz8EwcLHZxwEfC4.woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url("../assets/UjlFhCnUjxhNfep4oYBPqnEssyo.woff2");font-weight:500;font-display:swap}
+@font-face{font-family:Inter;src:url("../assets/yDtI2UI8XcEg1W2je9XPN3Noo.woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Inter;src:url("../assets/Mput0MSwESKlJ6TMz9MPDXhgrk.woff2");font-weight:800;font-display:swap}
+*{box-sizing:border-box}
+:root{--ink:#1d1810;--sea:#123a6b;--drift:#4e3820;--rule:rgba(29,24,16,.14);--foam:rgba(255,250,240,.5)}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;font-feature-settings:"ss01","cv11"}
+a{color:inherit}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+summary,.rel-card{border-radius:6px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:16px;top:-60px;z-index:100;padding:12px 18px;border-radius:999px;background:var(--ink);color:#fbf6ec;font-size:14px;font-weight:600;text-decoration:none}
+.skip:focus{top:16px}
+main:focus{outline:none}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 46px;font-size:13px}
+.top a{text-decoration:none;padding:10px 0}
+.top .logo{display:inline-flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.02em;font-size:16px}
+.top .logo .aqua-mark{width:34px}
+main{max-width:1200px;margin:0 auto;padding:16px 46px 120px}
+
+/* Hero: image stays in view while the buying column scrolls past it */
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:72px;align-items:start}
+.media{position:sticky;top:28px}
+.shot{display:block;width:100%;aspect-ratio:1;border-radius:20px;object-fit:cover;box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 40px 80px -30px rgba(60,38,12,.45)}
+.shotwrap{position:relative;display:block;width:100%;aspect-ratio:1}
+.shotwrap .shot{height:100%}
+.shotwrap .shot-hover{position:absolute;inset:0;opacity:0;box-shadow:none;transition:opacity .4s ease}
+.shotwrap:hover .shot-hover{opacity:1}
+
+.info{padding-top:8px}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:13px;color:var(--drift);margin:0 0 22px}
+.crumb a{text-decoration:none;border-bottom:1px solid currentColor}.crumb a:hover{color:var(--sea)}
+.new{padding:3px 9px;border-radius:999px;background:var(--sea);color:#fff;font-size:11px;font-weight:600}
+h1{overflow-wrap:break-word;font-size:clamp(52px,8.2vw,116px);font-weight:800;letter-spacing:-.055em;line-height:.86;margin:0 0 18px;margin-left:-.04em}
+.tagline{font-size:20px;font-weight:500;letter-spacing:-.01em;color:var(--sea);margin:0 0 26px}
+.buy{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0 0 22px}
+.price{font-size:30px;font-weight:600;letter-spacing:-.02em;margin:0}
+.rating{font-size:13px;color:var(--drift);margin:0}.rating b{color:var(--ink);font-weight:600}
+.save{font-size:13px;color:#0c4a2a;font-weight:600;margin:-14px 0 24px}
+.desc{font-size:16px;line-height:1.6;color:#3b2f22;margin:0 0 26px;max-width:52ch}
+.opt{margin:0 0 22px}
+.opt-label{font-size:13px;font-weight:600;margin:0 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{padding:8px 14px;border-radius:999px;border:1px solid var(--rule);background:var(--foam);font-size:13px}
+.bestfor{font-size:14px;line-height:1.6;color:#3b2f22;margin:0 0 26px}.bestfor b{color:var(--ink);font-weight:600}
+.btn{display:flex;justify-content:center;width:100%;padding:17px 22px;border-radius:999px;background:var(--ink);color:#fbf6ec;text-decoration:none;font-size:14px;font-weight:600;transition:background .2s}
+.btn:hover{background:var(--sea)}
+
+/* Editorial index: section name on the left, content on the right */
+.more{margin-top:120px}
+.row{display:grid;grid-template-columns:240px minmax(0,1fr);gap:48px;padding:40px 0;border-top:1px solid var(--rule)}
+.row h2,.related h2{font-size:22px;font-weight:700;letter-spacing:-.025em;margin:0}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;margin:0;padding:0;list-style:none}
+.feat li{padding:12px 0;border-bottom:1px solid var(--rule);font-size:15px;line-height:1.45}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin:0}
+.specs div{display:flex;flex-direction:column;gap:4px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.specs dt{font-size:12px;color:var(--drift)}
+.specs dd{margin:0;font-size:15px;font-weight:500}
+.row p{font-size:15px;line-height:1.65;margin:0;max-width:60ch;color:#3b2f22}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq details:first-child summary{padding-top:0}
+/* summary stays display:block (not flex) so Safari keeps exposing it as a disclosure button */
+.faq summary{list-style:none;position:relative;cursor:pointer;padding:16px 40px 16px 0;font-size:16px;font-weight:600;line-height:1.4}
+.faq details:first-child summary::after{top:0}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";content:"+"/"";position:absolute;right:4px;top:16px;font-size:22px;font-weight:400;line-height:1;transition:transform .25s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 18px}
+
+/* Product rail */
+.related{margin-top:72px}
+.related header{display:flex;justify-content:space-between;align-items:baseline;gap:24px;margin:0 0 22px;padding-top:40px;border-top:1px solid var(--rule)}
+.related .sub{font-size:14px;color:var(--drift);margin:0}
+.rel-grid{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(140px,1fr);gap:14px;margin:0 -8px;padding:8px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin}.rel-grid li{scroll-snap-align:start}
+.rel-card{display:block;text-decoration:none;font-size:13px;color:var(--drift)}
+.rel-card img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:14px;margin-bottom:12px;transition:transform .35s ease}
+.rel-card:hover img,.rel-card:focus-visible img{transform:translateY(-4px)}
+.rel-card .nm{display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.rel-card .nm span{font-weight:500}
+.rel-card .ty{display:block;margin-top:2px}
+
+footer{border-top:1px solid var(--rule);padding:36px 46px;display:flex;justify-content:space-between;font-size:12px;color:var(--drift)}
+
+@media (prefers-reduced-motion:reduce){.rel-card img,.shotwrap .shot-hover,.faq summary::after,.btn{transition:none}}
+@media (max-width:900px){
+  main{padding:8px 20px 80px}.top{padding:22px 20px}footer{padding:28px 20px}
+  .hero{grid-template-columns:1fr;gap:32px}.media{position:static}
+  .more{margin-top:72px}.row{grid-template-columns:1fr;gap:18px;padding:32px 0}
+  .feat,.specs{grid-template-columns:1fr}
+  .related header{flex-direction:column;gap:4px}
+}
+/* Sand backdrop, same layers as the home page's scrolled-in sand (assets/aqua-bg.css, Hero::before) */
+body{background:radial-gradient(120% 60% at 50% 0%,rgba(255,244,222,.42),rgba(255,244,222,0) 60%),linear-gradient(180deg,rgba(238,214,176,.52),rgba(224,192,150,.38)),url("../generated/aqua-sand-tile.jpg") center top/800px auto repeat,#e3cfb0}
+</style>
+<link rel="stylesheet" href="../assets/aqua-chat.css?v=10">
+</head>
+<body>
+<a class="skip" href="#product">Skip to product</a>
+<header class="top"><a href="../#gallery"><span aria-hidden="true">← </span>All products</a><a class="logo" href="../" aria-label="aqua home"><span class="aqua-mark" aria-hidden="true"></span>aqua</a></header>
+<main id="product" tabindex="-1" aria-busy="true"></main>
+<footer><span>© 2026 aqua. All rights reserved.</span><span>Keep sipping.</span></footer>
+<script>
+// Back from a gallery click can land here with the home URL but this page's content; reload so the URL and page agree.
+addEventListener("popstate", function () { if (!/\/item\.html$/.test(location.pathname)) location.reload(); });
+</script>
+<script>
+(async () => {
+  const id = new URLSearchParams(location.search).get("id");
+  const main = document.getElementById("product");
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  let all;
+  try {
+    all = await fetch("../ai/products.json").then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  } catch {
+    main.removeAttribute("aria-busy");
+    main.innerHTML = '<div class="info" role="alert"><h1>Couldn’t load this product</h1><p class="desc">Check your connection, then reload the page.</p><a class="btn" href="../#gallery">See all products</a></div>';
+    return;
+  }
+  main.removeAttribute("aria-busy");
+  const p = all.find((x) => x.id === id);
+  if (!p) {
+    main.innerHTML = '<div class="info"><h1>Product not found</h1><p class="desc">That product isn’t in the catalog.</p><a class="btn" href="../#gallery">See all products</a></div>';
+    return;
+  }
+  // Optional rich fields (tagline, features, specs, faq...) render only when present, so older products look as before.
+  const arr = (a) => (Array.isArray(a) ? a : []);
+  const yn = (v) => (v === true ? "Yes" : v === false ? "No" : v);
+  const labels = { capacity: "Capacity", material: "Material", insulation: "Insulation", weight: "Weight", dimensions: "Dimensions", lid: "Lid", dishwasherSafe: "Dishwasher safe", bpaFree: "BPA-free", ageRange: "Age range", filter: "Filter", filterLife: "Filter life", infuser: "Infuser", neckSize: "Neck size", seal: "Seal", pieces: "Pieces", length: "Length", diameter: "Diameter", case: "Case", fitDiameter: "Fits bottle diameter", closure: "Closure", careType: "Care", form: "Form", packSize: "Pack size", servingGuide: "Serving guide", flavour: "Flavour", vegan: "Vegan", sweetener: "Sweetener", serving: "Serving", contents: "Contents", retailValue: "Bought separately", bundlePrice: "Bundle price", youSave: "You save", packaging: "Packaging", shipsTogether: "Ships together" };
+  // Fallback for any spec key without a label above: "fooBarBaz" -> "Foo bar baz".
+  const label = (k) => labels[k] || String(k).replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/[_-]+/g, " ").replace(/^./, (c) => c.toUpperCase());
+  const catNames = { bottles: "Bottles", tumblers: "Tumblers & travel mugs", kids: "Kids' sippy & lunch bottles", filter: "Filter bottles", carafes: "Glass carafes & pitchers", lids: "Spare lids & caps", straws: "Straws & cleaning kits", carry: "Carry slings, sleeves & boots", flavour: "Flavour & hydration add-ons", bundles: "Gift sets & bundles" };
+  const shot = (p) => {
+    const img = `<img class="shot" src="..${esc(p.image)}" alt="${esc(p.name)} ${esc(p.type)}">`;
+    return p.hoverImage ? `<div class="shotwrap">${img}<img class="shot shot-hover" src="..${esc(p.hoverImage)}" alt="" aria-hidden="true"></div>` : img;
+  };
+  const rating = (p) => (p.rating ? `<p class="rating"><b><span aria-hidden="true">★ </span><span class="sr-only">Rated </span>${esc(p.rating)}<span class="sr-only"> out of 5</span></b>${p.reviewCount ? ` from ${esc(Number(p.reviewCount).toLocaleString("en-US"))} reviews` : ""}</p>` : "");
+  const chips = (a, title) => (arr(a).length ? `<div class="opt"><p class="opt-label" id="opt-${title.toLowerCase()}">${title}</p><ul class="chips" aria-labelledby="opt-${title.toLowerCase()}">${arr(a).map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "");
+  // "gifting, office and travel" reads better than a row of pills for something the shopper can't choose.
+  const sentence = (a) => (a.length > 1 ? `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}` : a[0]);
+  const bestFor = (p) => (arr(p.bestFor).length ? `<p class="bestfor"><b>Best for</b> ${esc(sentence(arr(p.bestFor)))}.</p>` : "");
+  const row = (title, body, cls = "") => `<div class="row ${cls}"><h2>${title}</h2><div>${body}</div></div>`;
+  // ponytail: p.tags are search keywords for the assistant, not shopper copy, so they no longer render here.
+  const more = (p) => {
+    const specRows = p.specs && typeof p.specs === "object" ? Object.entries(p.specs).map(([k, v]) => `<div><dt>${esc(label(k))}</dt><dd>${esc(yn(v))}</dd></div>`).join("") : "";
+    const faq = arr(p.faq).filter((f) => f && f.q);
+    const rows = [
+      arr(p.features).length ? row("Details", `<ul class="feat">${arr(p.features).map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`) : "",
+      specRows ? row("Specifications", `<dl class="specs">${specRows}</dl>`) : "",
+      p.care ? row("Care", `<p>${esc(p.care)}</p>`) : "",
+      faq.length ? row("Questions", faq.map((f) => `<details><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join(""), "faq") : "",
+    ].join("");
+    return rows ? `<section class="more">${rows}</section>` : "";
+  };
+  const byId = (i) => all.find((x) => x.id === i);
+  const card = (q) => `<li><a class="rel-card" href="item.html?id=${encodeURIComponent(q.id)}"><img src="..${esc(q.image)}" alt="" loading="lazy" width="300" height="375"><span class="nm">${esc(q.name)}<span class="sr-only">,</span> <span>$${esc(q.price)}</span></span><span class="sr-only">,</span> <span class="ty">${esc(q.type)}</span></a></li>`;
+  const rail = (title, sub, items) => `<section class="related"><header><h2>${title}</h2><p class="sub">${sub}</p></header><ul class="rel-grid">${items.map(card).join("")}</ul></section>`;
+  const related = (p) => {
+    const fits = arr(p.fits).map(byId).filter(Boolean);
+    const inc = arr(p.includes).map(byId).filter(Boolean);
+    const works = all.filter((x) => arr(x.fits).includes(p.id));
+    const sum = inc.reduce((n, q) => n + Number(q.price || 0), 0);
+    return [
+      inc.length ? rail("What’s in the set", `${inc.length} items worth $${sum} bought separately${sum > p.price ? `, you save $${sum - p.price}` : ""}`, inc) : "",
+      fits.length ? rail("Fits these bottles", `${fits.length} bottle${fits.length > 1 ? "s" : ""} in the range`, fits) : "",
+      works.length ? rail("Works with", `Lids, sleeves and boots that fit ${esc(p.name)}`, works) : "",
+    ].join("");
+  };
+  const cat = p.category || "bottles";
+  const catName = catNames[cat] || cat;
+  const type = String(p.type || "");
+  document.title = `${p.name} — ${p.type} | aqua`;
+  main.innerHTML = `
+    <section class="hero">
+      <div class="media">${shot(p)}</div>
+      <div class="info">
+        <p class="crumb"><a href="../#cat-${esc(cat)}">${esc(catName)}</a><span class="slash" aria-hidden="true">/</span><span>${esc(type.charAt(0).toUpperCase() + type.slice(1))}</span>${p.isNew ? '<span class="new">New</span>' : ""}</p>
+        <h1>${esc(p.name)}</h1>${p.tagline ? `<p class="tagline">${esc(p.tagline)}</p>` : ""}
+        <div class="buy"><p class="price">$${esc(p.price)}</p>${rating(p)}</div>${arr(p.includes).length ? `<p class="save">Bundle price, below the items bought separately</p>` : ""}
+        <p class="desc">${esc(p.description)}</p>
+        ${chips(p.colors, "Colours")}${bestFor(p)}
+        <a class="btn" href="../#cat-${esc(cat)}">See all ${esc(catName.toLowerCase())}</a>
+      </div>
+    </section>${more(p)}${related(p)}`;
+})();
+</script>
+<script src="../assets/aqua-chat.js?v=13" defer></script>
+</body>
+</html>
